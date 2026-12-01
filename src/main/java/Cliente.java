@@ -28,7 +28,6 @@ public class Cliente {
         exibir(promocional);
     }
 
-    // Usa apenas a interface Catalogo: novos tipos não exigem alterações aqui.
     private static void exibir(Catalogo c) {
         System.out.printf("%s -> R$ %.2f%n", c.getNome(), c.getValorTotal());
     }
