@@ -1,35 +1,23 @@
-public class Cliente {
+public class Cliente implements Observador {
+    private final String nome;
 
-    public static void main(String[] args) {
-        Produto livro = new Produto("Livro Java", "Programação em Java", 120.0);
-        Produto notebook = new Produto("Notebook", "Notebook 16GB RAM", 4500.0);
-        Produto mouse = new Produto("Mouse", "Mouse sem fio", 80.0);
-        Produto teclado = new Produto("Teclado", "Teclado mecânico", 250.0);
-
-        Kit acessorios = new Kit("Kit Acessórios");
-        acessorios.add(mouse);
-        acessorios.add(teclado);
-
-        Kit promocional = new Kit("Kit Promocional");
-        promocional.add(notebook);
-        promocional.add(acessorios); // kit dentro de kit
-
-        exibir(livro);
-        exibir(acessorios);
-        exibir(promocional);
-
-        System.out.println("\nComposição de " + promocional.getNome() + ":");
-        for (Catalogo item : promocional.getProdutos()) {
-            System.out.println(" - " + item.getNome());
-        }
-
-        promocional.remove(acessorios);
-        System.out.println("\nApós remover " + acessorios.getNome() + ":");
-        exibir(promocional);
+    public Cliente(String nome) {
+        this.nome = nome;
     }
 
-    // Usa apenas a interface Catalogo: novos tipos não exigem alterações aqui.
-    private static void exibir(Catalogo c) {
-        System.out.printf("%s -> R$ %.2f%n", c.getNome(), c.getValorTotal());
+    @Override
+    public void produtoDispo(Produto p) {
+        System.out.println("[Cliente " + nome + "] " + p.getNome()
+                + " está disponível! Acesse: " + p.getLink());
     }
+
+    @Override
+    public void produtoPromo(Produto p) {
+        System.out.println("[Cliente " + nome + "] " + p.getNome()
+                + " entrou em promoção por R$ " + String.format("%.2f", p.getPreco())
+                + "! Acesse: " + p.getLink()
+                + " | Código promocional: " + p.getCodigoPromocional());
+    }
+
+    public String getNome() { return nome; }
 }
